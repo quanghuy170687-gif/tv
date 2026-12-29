@@ -151,7 +151,9 @@
   }
 
   function playHls(c, my, acts) {
-    const v = el("video", { controls: true, autoplay: true, playsInline: true });
+    const v = el("video", { controls: true, autoplay: true, playsInline: true, preload: "auto" });
+    v.setAttribute("playsinline", "");
+    v.setAttribute("webkit-playsinline", "");
     const wait = el("div", { className: "msg wait" }, el("div", { className: "spinner" }), el("p", { textContent: "Đang mở kênh…" }));
     $("stage").replaceChildren(v, wait);
     const live = () => my === token;
@@ -160,13 +162,12 @@
       stop();
       const retry = el("button", { className: "btn main", type: "button" }, svgIcon(IC_RETRY), "Thử lại");
       retry.onclick = () => play(c);
-      message("Kênh không phát được lúc này. Đài có thể đang tạm ngừng hoặc đã đổi địa chỉ phát.", [retry, link({ label: c.via, url: c.site })]);
+      message("Kênh không phát được lúc này. Đài có thể đang tạm ngừng hoặc mạng hiện tại không truy cập được luồng phát.", [retry, link({ label: c.via, url: c.site })]);
     };
     const ready = () => { clearTimeout(hlsTimer); hlsTimer = 0; wait.remove(); };
-    hlsTimer = setTimeout(() => { if (live() && v.readyState < 1) fail(); }, 25000);
-    v.addEventListener("loadedmetadata", ready, { once: true });
-    v.addEventListener("loadeddata", ready, { once: true });
     const start = () => v.play().catch(() => { v.muted = true; v.play().catch(() => {}); });
+    v.addEventListener("loadedmetadata", () => { ready(); if (v.paused) start(); }, { once: true });
+    v.addEventListener("loadeddata", ready, { once: true });
 
     // Thêm nút Hình trong hình (PiP) nếu trình duyệt hỗ trợ
     const canStdPip = "pictureInPictureEnabled" in document && document.pictureInPictureEnabled && "requestPictureInPicture" in v;
@@ -183,21 +184,41 @@
       acts.push(pip);
     }
 
-    // Safari trên iPhone và Mac tự phát được HLS, nhờ vậy có AirPlay và hình trong hình
-    const nativeHls = v.canPlayType("application/vnd.apple.mpegurl") && !/chrome|android/i.test(navigator.userAgent);
-    if (nativeHls || !window.Hls || !Hls.isSupported()) {
+    const canHlsJs = !!(window.Hls && Hls.isSupported());
+    const canNative = !!v.canPlayType("application/vnd.apple.mpegurl");
+    let triedNative = false;
+
+    const useNative = () => {
+      if (!live() || triedNative) return fail();
+      triedNative = true;
+      if (hls) { hls.destroy(); hls = null; }
+      clearTimeout(hlsTimer);
+      v.disableRemotePlayback = false;
+      v.removeAttribute("disableRemotePlayback");
       v.onerror = fail;
+      hlsTimer = setTimeout(() => { if (live() && v.readyState < 1) fail(); }, 25000);
       v.src = c.src;
+      v.load();
       start();
-      return;
-    }
+    };
+
+    // Ưu tiên hls.js khi hỗ trợ (gồm cả iPhone iOS 17.1+ qua ManagedMediaSource)
+    // để phát tốt các luồng HLS không chuẩn; nếu lỗi (như CORS), tự động chuyển sang HLS gốc của Safari.
+    if (!canHlsJs) return useNative();
+
     let mediaRec = 0, netRec = 0;
+    hlsTimer = setTimeout(() => {
+      if (!live() || v.readyState >= 1) return;
+      if (canNative && !triedNative) useNative();
+      else fail();
+    }, 15000);
     hls = new Hls();
     hls.on(Hls.Events.MANIFEST_PARSED, start);
     hls.on(Hls.Events.ERROR, (_, d) => {
       if (!d.fatal || !live()) return;
       if (d.type === Hls.ErrorTypes.MEDIA_ERROR && mediaRec++ < 2) hls.recoverMediaError();
       else if (d.type === Hls.ErrorTypes.NETWORK_ERROR && v.readyState >= 1 && netRec++ < 2) hls.startLoad();
+      else if (canNative && !triedNative) useNative();
       else fail();
     });
     hls.loadSource(c.src);

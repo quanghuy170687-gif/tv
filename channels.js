@@ -48,7 +48,7 @@ window.CHANNELS = [
   { n: 201, name: "Первый канал", alt: "1 kanal pervyj channel one kenh 1 nga", group: "ru", type: "link", note: "Đài chỉ cho xem trên trang của mình, không cho app khác nhúng. Xem trực tiếp tại 1tv.ru.", links: [{ label: "1tv.ru", url: "https://www.1tv.ru/live" }] },
   { n: 202, name: "DW на русском", alt: "dw tieng nga", group: "ru", type: "hls", src: "https://dwamdstream110.akamaized.net/hls/live/2017971/dwstream110/master.m3u8", site: "https://www.dw.com/ru/", via: "DW" },
   { n: 203, name: "Мир 24", alt: "mir 24 tin tuc nga", group: "ru", type: "hls", src: "https://hls-mirtv.cdnvideo.ru/mirtv-parampublish/mir24_2500/playlist.m3u8", site: "https://mir24.tv/", via: "mir24.tv" },
-  { n: 204, name: "Мир", alt: "mir tv giai tri phim nga", group: "ru", type: "hls", src: "https://hls-mirtv.cdnvideo.ru/mirtv-parampublish/mirtv_2500/playlist.m3u8", site: "https://mirtv.ru/", via: "mirtv.ru" },
+  { n: 204, name: "Мир", alt: "mir tv giai tri phim nga", group: "ru", type: "hls", src: "https://hls-mirtv.cdnvideo.ru/mirtv-parampublish/int/playlist.m3u8", site: "https://mirtv.ru/", via: "mirtv.ru" },
   { n: 205, name: "РБК", alt: "rbk rbc kinh te tin tuc nga", group: "ru", type: "hls", src: "https://online-video.rbc.ru/online/rbctv.m3u8", site: "https://tv.rbc.ru/", via: "rbc.ru" },
   { n: 206, name: "Euronews на русском", alt: "euronews tieng nga", group: "ru", type: "hls", src: "https://cdn-euronews.akamaized.net/live/eds/euronews-ru/25071/index.m3u8", site: "https://ru.euronews.com/", via: "Euronews" },
   { n: 207, name: "RTД", alt: "rtd rt documentary phim tai lieu nga", group: "ru", type: "hls", src: "https://rt-doc.rttv.com/dvr/rtdru/playlist.m3u8", site: "https://doc.rt.com/", via: "RTД" },

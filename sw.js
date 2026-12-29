@@ -1,5 +1,5 @@
 // Giữ vỏ app để mở nhanh. Luôn ưu tiên bản mới trên mạng; không đụng tới video.
-const CACHE = "tivi-v1";
+const CACHE = "tivi-v2";
 const SHELL = ["./", "styles.css", "app.js", "channels.js", "vendor/hls.light.min.js", "manifest.webmanifest", "icons/icon-192.png"];
 self.addEventListener("install", (e) => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL))); });
 self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())));

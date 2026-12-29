@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tivi Nhà</title>
 <meta name="description" content="Xem kênh Việt Nam và quốc tế từ nguồn chính thức">
-<meta name="theme-color" content="#10201f">
+<meta name="theme-color" content="#0b1113">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -21,10 +21,26 @@
   <div class="stage" id="stage"></div>
   <div class="now">
     <span class="num" id="nowNum"></span>
-    <div class="nowtext"><h1 id="nowName">Tivi Nhà</h1><p id="nowVia"></p></div>
+    <div class="nowtext">
+      <h1 id="nowName">Tivi Nhà</h1>
+      <p id="nowVia"></p>
+    </div>
     <div class="keys">
-      <button id="prev" type="button" aria-label="Kênh trước">CH −</button>
-      <button id="next" type="button" aria-label="Kênh sau">CH +</button>
+      <button id="nowFav" class="icon-btn" type="button" aria-label="Yêu thích kênh hiện tại" aria-pressed="false" title="Yêu thích">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.58 5.23 5.77.84-4.18 4.07.99 5.75L12 16.77l-5.16 2.72.99-5.75-4.18-4.07 5.77-.84L12 3.6z"/></svg>
+      </button>
+      <button id="fsBtn" class="icon-btn" type="button" aria-label="Phóng to toàn màn hình" title="Phóng to">
+        <svg class="ic-expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+        <svg class="ic-compress" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>
+      </button>
+      <button id="prev" type="button" aria-label="Kênh trước" title="Kênh trước (PageDown)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+        <span>CH</span>
+      </button>
+      <button id="next" type="button" aria-label="Kênh sau" title="Kênh sau (PageUp)">
+        <span>CH</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
     </div>
   </div>
   <p class="note" id="note" hidden></p>
@@ -37,12 +53,24 @@
 </main>
 <aside class="guide">
   <div class="tools">
-    <input id="q" type="search" placeholder="Tìm kênh" aria-label="Tìm kênh" autocomplete="off">
+    <div class="brand">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span class="brand-title">Tivi Nhà</span>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="search-wrap">
+      <svg class="search-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Tìm tên hoặc số kênh…" aria-label="Tìm kênh" autocomplete="off">
+    </div>
     <nav id="tabs" aria-label="Nhóm kênh"></nav>
   </div>
   <ul id="list"></ul>
   <p class="empty" id="empty" hidden></p>
 </aside>
+<button id="fsExit" class="fs-exit" type="button" hidden aria-label="Thu nhỏ màn hình">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>
+  <span>Thu nhỏ</span>
+</button>
 <div class="osd" id="osd" aria-hidden="true"></div>
 <script src="vendor/hls.light.min.js"></script>
 <script src="channels.js"></script>
